@@ -1,0 +1,88 @@
+
+
+<div class="container">
+  <h1>Matching Rules Selection</h1>
+
+  
+  <div class="form-section" *ngIf="matchingRules.length > 0">
+    <h2>All Matching Rules</h2>
+    <div class="rules-table-container">
+      <table class="rules-table">
+        <thead>
+          <tr>
+            <th>Select</th>
+            <th>Source Parameter</th>
+            <th>Match Criteria</th>
+            <th>Strength</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let rule of matchingRules; let i = index">
+            <td>
+              <ng-container *ngIf="isFirstRuleOccurrence(rule, i); else emptyCell">
+                <input type="checkbox" [checked]="rule.selected" (change)="onRuleSelectionChange(rule.ruleNo, $any($event.target).checked)">
+              </ng-container>
+              <ng-template #emptyCell></ng-template>
+            </td>
+            <td>{{ rule.srcParam }}</td>
+            <td>{{ rule.matchCriteria }}</td>
+            <td>
+              <input type="number" [(ngModel)]="rule.strength" min="0" max="100" [disabled]="!isRuleSelected(rule.ruleNo)" style="width: 60px;">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="submit-section" style="margin-bottom: 8px;">
+    <button (click)="onAddClick()" class="submit-button" [disabled]="!hasSelectedRules">Add</button>
+  </div>
+
+  <div class="form-section">
+    <h2>Selected Rules</h2>
+    <textarea [value]="selectedRulesText" readonly class="parameters-display" rows="10" placeholder="Selected rules will appear here..."></textarea>
+  </div>
+
+  <div class="form-section" *ngIf="scalesRows.length > 0">
+    <h2>Scales</h2>
+    <div class="rules-table-container">
+      <table class="rules-table">
+        <thead>
+          <tr>
+            <th>Grade</th>
+            <th>SlNo</th>
+            <th>Condition</th>
+            <th>SrcParameter</th>
+            <th>TrgParameter</th>
+            <th>Criteria</th>
+            <th>Operator</th>
+            <th>Strength</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of scalesRows">
+            <td>{{ row.Grade }}</td>
+            <td>{{ row.SlNo }}</td>
+            <td>{{ row.Condition }}</td>
+            <td>{{ row.SrcParameter }}</td>
+            <td>{{ row.TrgParameter }}</td>
+            <td>{{ row.Criteria }}</td>
+            <td>{{ row.Operator }}</td>
+            <td>{{ row.Strength }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="submit-section">
+    <button (click)="generateScales()" class="submit-button" [disabled]="!selectedRulesText">
+      Generate
+    </button>
+    <button (click)="sendSelectedRulesToBackend()" [disabled]="!hasSelectedRules">
+  Update Selected Rules
+</button>
+  </div>
+</div>
+
